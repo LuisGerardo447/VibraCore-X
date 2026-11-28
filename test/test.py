@@ -33,6 +33,7 @@ async def test_vibracore(dut):
     rng=random.Random(2026)
     cases += [[rng.randrange(-128,128) for _ in range(24)] for _ in range(64)]
     cases += [[127 if math.cos(2*math.pi*k*n/24)>=0 else -128 for n in range(24)] for k in (4,8)]
+    cases += [[127 if math.cos(2*math.pi*k*n/24+phase*math.pi/6)>=0 else -128 for n in range(24)] for k in (4,8) for phase in range(6)]
     for j,samples in enumerate(cases):
         assert await tick(4)==16
         for n,x in enumerate(samples):

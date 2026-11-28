@@ -1,6 +1,6 @@
 ## How it works
 
-VibraCore-X is a compact two-bin digital Goertzel spectral analyzer. Each window contains 24 signed 8-bit samples in two's complement, serialized MSB first. The two recurrences use coefficients +1 and -1, targeting fs/6 and fs/3, where fs is the external sampling rate. A shared 13-cycle shift-and-add multiplier computes six products after the window, yielding two unnormalized 28-bit squared DFT magnitudes. An 8-bit absolute peak is also reported.
+VibraCore-X is a compact two-bin digital Goertzel spectral analyzer. Each window contains 24 signed 8-bit samples in two's complement, serialized MSB first. The two recurrences use coefficients +1 and -1, targeting fs/6 and fs/3, where fs is the external sampling rate. A shared 13-bit arithmetic unit handles both recurrences, four signed shift-and-add products (12 cycles each), and split-word accumulation. The exact identity P = s1^2 + s2*(s2 - c*s1) reduces multiplication count. Internal states are 12 bits and energy results are 22 bits, sufficient for the 24 signed-byte samples; the external 28-bit result words are zero-extended. DONE retains the original 84-cycle interface latency. An 8-bit absolute peak is also reported.
 
 The core can be used for tone recognition, frequency-shift keying experiments, machinery vibration analysis and instrumentation. It analyzes only the two selected bins. For example, fs=360 Hz selects 60 and 120 Hz; fs=6000 Hz selects 1 and 2 kHz. The alarm is a fixed spectral threshold in digital counts squared, not a physical damage diagnosis.
 
@@ -16,7 +16,7 @@ The core can be used for tone recognition, frequency-shift keying experiments, m
 
 Example: transmit [0,64,64,0,-64,-64] repeated four times. Expect P_A=786432, P_B=0, peak=64, ALARM=1, DOM=0. Transmit [0,64,-64] repeated eight times for P_A=0, P_B=786432, peak=64, ALARM=1, DOM=1. All-zero samples yield zero energies, peak and alarm.
 
-The cocotb testbench checks 74 windows against a direct DFT reference, including fixed patterns, signed extrema, random inputs, pauses and reset/restart behavior. It checks the result latency and full nibble readout.
+The cocotb testbench checks 86 windows against a direct DFT reference, including fixed patterns, signed extrema, random inputs, pauses and reset/restart behavior. It checks the result latency and full nibble readout.
 
 ## External hardware
 
