@@ -1,6 +1,6 @@
 project:
   title: "VibraCore-X"
-  author: "VibraCore Team"
+  author: "Luis Gerardo Gutiérrez Méndez, Dr. Eric Mario Silva Cruz, TecNM-ITO team"
   discord: ""
   description: "Two-bin Goertzel spectral analyzer with serial input and shared multiplier"
   language: "Verilog"
